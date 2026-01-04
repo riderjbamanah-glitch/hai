@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXSO MARKET - Payment</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: url('https://files.catbox.moe/md6xov.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .shine {
+      position: fixed;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+      transform: rotate(45deg);
+      animation: shine 4s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { transform: translate(-100%, -100%) rotate(45deg); }
+      100% { transform: translate(100%, 100%) rotate(45deg); }
+    }
+
+    #main-content {
+      display: none;
+      max-width: 520px;
+      margin: auto;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .welcome-message {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    h1 { margin-bottom: 10px; }
+    p { color: #cbd5e1; }
+
+    .btn-pay, .btn-link {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #9073fa, #1fd1f9);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .qr img {
+      width: 220px;
+      border-radius: 14px;
+      margin: 25px 0;
+    }
+
+    .collapsible-container {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .collapsible {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #5b247a, #1bcedf);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .content {
+      display: none;
+      padding: 15px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 0 0 12px 12px;
+    }
+
+    .btn-group {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="shine"></div>
+
+<div id="welcome" class="welcome-message">
+  <h1>EXSO MARKET</h1>
+  <p>Selamat datang di halaman pembayaran</p>
+  <button class="btn-pay" onclick="openPayment()">Payment</button>
+</div>
+
+<div id="main-content">
+  <h1>Payment List</h1>
+  <p>Pilih metode pembayaran di bawah</p>
+
+  <div class="qr">
+    <img src="https://files.catbox.moe/uzhbf9.jpg" alt="QRIS">
+  </div>
+
+  <div class="collapsible-container">
+    <button class="collapsible" onclick="toggle(this)">QRIS</button>
+    <div class="content">
+      <p>Scan QR menggunakan aplikasi pembayaran</p>
+    </div>
+
+    <button class="collapsible" onclick="toggle(this)">DANA</button>
+    <div class="content">
+      <p>081292516817<br>a.n wawan</p>
+    </div>
+
+    <button class="collapsible" onclick="toggle(this)">GOPAY</button>
+    <div class="content">
+      <p>Tidak tersedia</p>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <a href="https://wa.me/6283805493021" class="btn-link" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/azrillikethis" class="btn-link" target="_blank">Instagram</a>
+  </div>
+</div>
+
+<script>
+  function openPayment() {
+    document.getElementById('welcome').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+  }
+
+  function toggle(btn) {
+    const content = btn.nextElementSibling;
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>
